@@ -1,6 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using EstateIQ.Api.Contracts;
+using EstateIQ.Infrastructure.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Xunit;
 
 namespace EstateIQ.Tests.Integration;

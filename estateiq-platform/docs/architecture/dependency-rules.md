@@ -27,4 +27,4 @@ dotnet build EstateIQ.sln --configuration Release
 dotnet test tests/EstateIQ.Tests.Unit/EstateIQ.Tests.Unit.csproj --configuration Release
 ```
 
-The unit suite also inspects compiled assembly references to guard the Domain and Application boundaries. A successful solution build is the final check for circular project references.
+The unit suite inspects project files to guard the Domain and Application boundaries without relying on compiler-elided assembly references. A successful solution build is the final check for circular project references.

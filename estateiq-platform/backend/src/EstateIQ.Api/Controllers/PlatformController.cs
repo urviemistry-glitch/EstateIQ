@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using EstateIQ.Api.Contracts;
 using Microsoft.AspNetCore.Mvc;
 

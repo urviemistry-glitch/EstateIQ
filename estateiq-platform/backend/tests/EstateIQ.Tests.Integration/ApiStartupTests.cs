@@ -7,11 +7,24 @@ namespace EstateIQ.Tests.Integration;
 
 public sealed class ApiStartupTests : IClassFixture<EstateIqApiFactory>
 {
+    private readonly EstateIqApiFactory _factory;
     private readonly HttpClient _client;
 
     public ApiStartupTests(EstateIqApiFactory factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
+    }
+
+    [Fact]
+    public void Api_loads_postgresql_configuration()
+    {
+        var options = _factory.Services
+            .GetRequiredService<IOptions<PostgreSqlOptions>>()
+            .Value;
+
+        Assert.False(string.IsNullOrWhiteSpace(options.ConnectionString));
+        Assert.Equal(30, options.CommandTimeout);
     }
 
     [Fact]

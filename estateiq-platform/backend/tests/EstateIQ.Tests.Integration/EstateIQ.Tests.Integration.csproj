@@ -8,6 +8,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\EstateIQ.Api\EstateIQ.Api.csproj" />
     <ProjectReference Include="..\..\src\EstateIQ.Application\EstateIQ.Application.csproj" />
+    <ProjectReference Include="..\..\src\EstateIQ.Infrastructure\EstateIQ.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

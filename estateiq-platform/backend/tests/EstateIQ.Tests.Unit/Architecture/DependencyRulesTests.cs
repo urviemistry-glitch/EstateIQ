@@ -40,7 +40,7 @@ public sealed class DependencyRulesTests
             .Select(reference => reference.Name)
             .Where(name => name?.StartsWith("EstateIQ.", StringComparison.Ordinal) == true)
             .Select(name => name!)
-            .Order(StringComparer.Ordinal)
+            .OrderBy(name => name, StringComparer.Ordinal)
             .ToArray();
     }
 }

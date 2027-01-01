@@ -35,10 +35,14 @@ jobs:
           if [ "$status" -ne 0 ]; then
             python3 - <<'PY'
           from pathlib import Path
+          lines = Path("test-output.log").read_text(errors="replace").splitlines()
           markers = ("Failed ", "Error Message:", "Exception", " at EstateIQ", "Test Run")
-          for line in Path("test-output.log").read_text(errors="replace").splitlines():
+          for index, line in enumerate(lines):
               if any(marker in line for marker in markers):
                   print("::error::" + line.replace("%", "%25").replace("\r", "%0D"))
+              if "Error Message:" in line:
+                  for detail in lines[index + 1:index + 6]:
+                      print("::error::" + detail.replace("%", "%25").replace("\r", "%0D"))
           PY
           fi
           exit "$status"

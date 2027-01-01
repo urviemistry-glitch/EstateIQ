@@ -13,7 +13,7 @@ npm run test:ci
 npm run build:prod
 ```
 
-The browser uses relative `/api` URLs. `proxy.conf.json` forwards them to the local API during development; production deployments must provide the same-origin API route or update the environment configuration.
+The browser uses relative `/api` URLs. `proxy.conf.json` forwards them to the local API during development; production deployments must provide the same-origin API route or update the environment configuration. The dev server allows local hosts and the scoped `.e2b.app` preview suffix; do not replace this with an allow-all setting.
 
 ## Structure
 

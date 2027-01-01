@@ -26,7 +26,22 @@ jobs:
       - name: Build solution
         run: dotnet build EstateIQ.sln --configuration Release --no-restore
       - name: Run unit and integration tests
-        run: dotnet test EstateIQ.sln --configuration Release --no-build
+        shell: bash
+        run: |
+          set +e
+          dotnet test EstateIQ.sln --configuration Release --no-build --logger "console;verbosity=detailed" > test-output.log 2>&1
+          status=$?
+          cat test-output.log
+          if [ "$status" -ne 0 ]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          markers = ("Failed ", "Error Message:", "Exception", " at EstateIQ", "Test Run")
+          for line in Path("test-output.log").read_text(errors="replace").splitlines():
+              if any(marker in line for marker in markers):
+                  print("::error::" + line.replace("%", "%25").replace("\r", "%0D"))
+          PY
+          fi
+          exit "$status"
 
   frontend:
     name: Frontend install, lint, tests, and production build

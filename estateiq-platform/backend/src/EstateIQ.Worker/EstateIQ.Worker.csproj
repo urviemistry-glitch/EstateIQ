@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <PropertyGroup>
+    <Description>Background processing host for future asynchronous workflows.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EstateIQ.Application\EstateIQ.Application.csproj" />
+    <ProjectReference Include="..\EstateIQ.Domain\EstateIQ.Domain.csproj" />
+    <ProjectReference Include="..\EstateIQ.Infrastructure\EstateIQ.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+</Project>

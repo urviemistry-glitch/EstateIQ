@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Application layer: use-case orchestration and port abstractions. Depends on Domain only.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EstateIQ.Domain\EstateIQ.Domain.csproj" />
+  </ItemGroup>
+</Project>

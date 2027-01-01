@@ -1,0 +1,40 @@
+<section class="platform-page" aria-labelledby="platform-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Phase 0</p>
+      <h1 id="platform-title">Platform overview</h1>
+      <p class="page-description">
+        A clean foundation for EstateIQ. Business modules will be added in later phases.
+      </p>
+    </div>
+    <button type="button" (click)="loadPlatformStatus()" [disabled]="loading()">
+      Refresh status
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p role="status">Checking platform status…</p>
+  } @else if (error()) {
+    <div class="status-message status-message--error" role="alert">
+      <h2>Status unavailable</h2>
+      <p>Start the API and try again. No business data is being requested.</p>
+    </div>
+  } @else if (platform(); as status) {
+    <dl class="status-grid">
+      <div>
+        <dt>Application</dt>
+        <dd>{{ status.name }}</dd>
+      </div>
+      <div>
+        <dt>API version</dt>
+        <dd>{{ status.apiVersion }}</dd>
+      </div>
+      <div>
+        <dt>State</dt>
+        <dd>
+          <span class="status-indicator">{{ status.status }}</span>
+        </dd>
+      </div>
+    </dl>
+  }
+</section>

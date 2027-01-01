@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Domain layer: enterprise invariants, entities, value objects and domain abstractions. No external dependencies.</Description>
+  </PropertyGroup>
+</Project>

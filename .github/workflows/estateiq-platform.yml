@@ -1,0 +1,77 @@
+name: EstateIQ platform CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  backend:
+    name: Backend restore, build, and tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: estateiq-platform/backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore solution
+        run: dotnet restore EstateIQ.sln
+      - name: Build solution
+        run: dotnet build EstateIQ.sln --configuration Release --no-restore
+      - name: Run unit and integration tests
+        run: dotnet test EstateIQ.sln --configuration Release --no-build
+
+  frontend:
+    name: Frontend install, lint, tests, and production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: estateiq-platform/frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.3
+          cache: npm
+          cache-dependency-path: estateiq-platform/frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Check formatting
+        run: npm run format:check
+      - name: Run tests
+        run: npm run test:ci
+      - name: Build production bundle
+        run: npm run build:prod
+
+  infrastructure:
+    name: PostgreSQL and Redis Compose smoke test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: estateiq-platform
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Start and verify data services
+        shell: bash
+        run: |
+          set -euo pipefail
+          export POSTGRES_DB=estateiq_ci
+          export POSTGRES_USER=estateiq_ci
+          export POSTGRES_PASSWORD="$(openssl rand -hex 32)"
+          trap 'docker compose down -v' EXIT
+          docker compose up -d --wait postgres redis
+          docker compose ps
+          docker compose exec -T postgres pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+          docker compose exec -T redis redis-cli ping
